@@ -3,7 +3,7 @@
 """Automatic WeChat Channels link download/read, plus optional capture sessions.
 
 python read.py URL
-python read.py URL --download-only --archive-dir 视频号下载
+python read.py URL --download-only --archive-dir "07_📈增长引擎/视频下载/视频号"
 python read.py URL --transcribe
 python read.py URL --doctor
 python read.py URL --begin --download-dir DOWNLOADS
@@ -258,7 +258,7 @@ def main(argv=None):
                     save(args.session, session)
                 else:
                     result = finish(args.session, session, args.file, args.title,
-                                    args.archive_dir or Path('视频号下载'), args.frames, args.full_check)
+                                    args.archive_dir or Path('07_📈增长引擎/视频下载/视频号'), args.frames, args.full_check)
         elif args.capture_guide:
             result = url_guidance(args.url)
             result['session_tool'] = str(HERE/'read_channels.py')

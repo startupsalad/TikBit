@@ -2,6 +2,8 @@
 
 读取 `给AI的安装指令.md` 和 `📖 使用说明.md`。已有工具先检查版本，勿重复安装。
 
+默认归档按知识库现有分类：视频在 `01_📖AI素材库/视频素材/`；用户指定或所属项目位置优先，不在库根新建下载目录。
+
 1. 保留本目录全部脚本和references；运行 `python install.py --vault "知识库路径"` 安装Claude/GPT两端项目Skill。用户级安装省略--vault并尊重CLAUDE_CONFIG_DIR/CODEX_HOME；可用--dry-run检查目标。
 2. 按需求安装原文档Python依赖与Office转换引擎，运行 `python 检查环境.py --quick`。
 3. 本地音视频按需安装ffmpeg/ffprobe；本地转写、一般视频下载再读同仓库 `tools/video-audio/INSTALL.md`。无需为基本读取提供API密钥。

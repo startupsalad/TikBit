@@ -8,8 +8,8 @@
 
 ```bash
 python read.py "https://weixin.qq.com/sph/ID"
-python read.py "https://weixin.qq.com/sph/ID" --download-only --full-check --archive-dir "视频号下载"
-python read.py "https://weixin.qq.com/sph/ID" --transcribe --archive-dir "视频号下载"
+python read.py "https://weixin.qq.com/sph/ID" --download-only --full-check --archive-dir "07_📈增长引擎/视频下载/视频号"
+python read.py "https://weixin.qq.com/sph/ID" --transcribe --archive-dir "07_📈增长引擎/视频下载/视频号"
 ```
 
 命令由AI在后台运行。下载路径默认系统临时目录，用户要求保存时归档到项目目录或`视频号下载/`；保留原件、同名不覆盖。AI须读实际文字稿／关键帧再回答；已下载不代表已读完视频。首次转写组件由AI按后端INSTALL准备并告知初始化耗时，优先复用缓存模型，不向客户索要云语音密钥。
@@ -28,7 +28,7 @@ python read.py "https://weixin.qq.com/sph/ID" --transcribe --archive-dir "视频
 python read.py "URL" --doctor
 python read.py "URL" --begin --download-dir "res-downloader设置中的实际目录"
 python read.py "URL" --session "SESSION" --list
-python read.py "URL" --session "SESSION" --finish --file "确认目标.mp4" --title "核实的标题" --archive-dir "视频号下载"
+python read.py "URL" --session "SESSION" --finish --file "确认目标.mp4" --title "核实的标题" --archive-dir "07_📈增长引擎/视频下载/视频号"
 python read.py "URL" --session "SESSION" --check-proxy
 ```
 
@@ -87,7 +87,7 @@ python read.py "下载目录/视频.mp4" --frames 8
 确认需要存入知识库后，在知识库根目录执行（所有路径加引号）：
 
 ```bash
-python "工具包路径/read.py" "下载目录/视频.mp4" --frames 8 --archive-dir "视频号下载" --title "实际视频标题" --source-url "https://weixin.qq.com/sph/..."
+python "工具包路径/read.py" "下载目录/视频.mp4" --frames 8 --archive-dir "07_📈增长引擎/视频下载/视频号" --title "实际视频标题" --source-url "https://weixin.qq.com/sph/..."
 ```
 
 重要视频、文件异常或用户要求完整检查时加 `--full-check`，完成全片解码后才标记“全片解码通过”。这也不等于AI已经分析完全部内容。

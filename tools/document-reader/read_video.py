@@ -3,7 +3,7 @@
 """Local media inspection, bounded frame extraction and explicit archive.
 
 python read.py video.mp4 --frames 8
-python read.py video.mp4 --full-check --archive-dir 视频号下载 --title 标题 --source-url URL
+python read.py video.mp4 --full-check --archive-dir "07_📈增长引擎/视频下载/视频号" --title 标题 --source-url URL
 python read.py https://weixin.qq.com/sph/example
 
 URL mode prints backend/capture instructions only; it never fetches a URL,

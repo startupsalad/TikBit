@@ -242,14 +242,14 @@ python fetch_mp_article.py "https://mp.weixin.qq.com/s/xxx"
 python read.py "视频.mp4" --frames 8
 python read.py "视频.mp4" --audio
 python read.py "视频.mp4" --transcribe
-python read.py "视频.mp4" --full-check --archive-dir "视频号下载" --title "实际标题" --source-url "原始链接"
+python read.py "视频.mp4" --full-check --archive-dir "07_📈增长引擎/视频下载/视频号" --title "实际标题" --source-url "原始链接"
 python read.py "https://weixin.qq.com/sph/example"
 python read.py "https://example.com/video-page" --video
 ```
 
 本地处理用ffprobe核验、ffmpeg解码和抽帧；JSON报告列出带时间戳的帧图片，AI要再查看图片。默认最多检查开头5秒、采样8帧，不能当成全片完整性或完整内容分析。中间素材在系统临时目录，显式归档才复制视频并生成同名MD；哈希核对、重名不覆盖、原件保留。
 
-视频号默认直接解析下载：`read.py URL`下载并校验抽帧；只保存用`--download-only --full-check --archive-dir 视频号下载`，读取口播用`--transcribe`。普通客户只需在工作台发链接或说“读一下／下载”，不用开第三方软件、微信播放、安装证书或操作代理。AI读取真实文字稿与关键帧后给结论，下载不等于完整阅读。
+视频号默认直接解析下载：`read.py URL`下载并校验抽帧；只保存用`--download-only --full-check --archive-dir "07_📈增长引擎/视频下载/视频号"`，读取口播用`--transcribe`。普通客户只需在工作台发链接或说“读一下／下载”，不用开第三方软件、微信播放、安装证书或操作代理。AI读取真实文字稿与关键帧后给结论，下载不等于完整阅读。
 
 `channels_resolver.py`调用可替换的第三方解析器取得腾讯CDN地址；只下载允许的HTTPS视频域名，检查大小／时限／长度，不保存签名地址。当前默认服务无密钥，但不代表商业SLA或长期可用；维护者可用`TIKBIT_CHANNELS_RESOLVER_URL`替换。失败在对话内报告，不悄悄改成要求客户手动抓取。详细边界见 [视频号说明](references/video-channels.md)。
 
