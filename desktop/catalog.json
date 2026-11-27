@@ -466,6 +466,33 @@
         "setup": "server",
         "integration": "none"
       }
+    },
+    {
+      "id": "site-monitor",
+      "name": "服务器与网站监测",
+      "description": "把网站可用性、HTTPS 证书、TCP 端口和远程服务器资源（磁盘/内存/负载/Docker）的监测跑在用户自己的机器上，故障和恢复推送到企业微信群机器人；全套 Python 代码写在手册里，不需要下载压缩包",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "recommendation": "on-demand",
+      "install": {
+        "version": "1.0.0",
+        "url": "https://raw.githubusercontent.com/startupsalad/TikBit/main/desktop/packages/site-monitor-1.0.0.zip",
+        "bytes": 19853,
+        "sha256": "e14d4162a59afdce5a9a328770b64c5a0f10f97c097f4fc5590a5339670fdb60",
+        "skills": [
+          "site-monitor"
+        ],
+        "schemaVersion": 2,
+        "providers": [
+          "claude",
+          "codex"
+        ],
+        "setup": "server",
+        "integration": "none"
+      }
     }
   ]
 }

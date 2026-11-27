@@ -14,6 +14,7 @@
     {"id":"ai-self-growth","wrapper":"ai-self-growth","resources":["core/成长大脑","core/记忆模板"],"integration":"growth"},
     {"id":"ai-customer-service","skills":[{"source":"skills/在线客服机器人","name":"ai-customer-service"}],"resources":["参考实现","INSTALL.md","📖 使用说明.md"],"setup":"server"},
     {"id":"wechat-ai-deployment","wrapper":"wechat-ai-deployment","resources":["personal","enterprise","INSTALL.md"],"setup":"server"},
+    {"id":"site-monitor","wrapper":"site-monitor","resources":["部署手册.md","INSTALL.md"],"setup":"server"},
     {"id":"ppt-style-gallery","wrapper":"ppt-style-gallery","resources":["assets","templates","README.md"]},
     {"id":"video-audio","archive":"视频音频处理工具包.zip","archiveSkills":"skills","resources":[],"setup":"media"},
     {"id":"video-channels-comment","wrapper":"video-channels-comment","resources":["core/视频号评论导出工具.py"],"setup":"browser-login"},

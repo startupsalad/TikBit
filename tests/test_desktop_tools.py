@@ -40,9 +40,9 @@ class DesktopDistributionTests(unittest.TestCase):
             BUILDER.build(output, {'ppt-core': core})
             self.assertEqual(initial, {file.name: file.read_bytes() for file in (output / 'packages').glob('*.zip')})
             catalog = json.loads((output / 'catalog.json').read_text(encoding='utf-8'))
-            self.assertEqual(len(catalog['tools']), 18)
+            self.assertEqual(len(catalog['tools']), 19)
             installable = [tool for tool in catalog['tools'] if 'install' in tool]
-            self.assertEqual(len(installable), 18)
+            self.assertEqual(len(installable), 19)
             for tool in installable:
                 info = tool['install']
                 package = output / 'packages' / info['url'].split('/')[-1]
