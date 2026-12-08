@@ -61,10 +61,10 @@
       ],
       "recommendation": "essential",
       "install": {
-        "version": "0.4.0",
-        "url": "https://raw.githubusercontent.com/startupsalad/TikBit/main/desktop/packages/document-reader-0.4.0.zip",
-        "bytes": 98275,
-        "sha256": "858683497360aaf5ab74bb4dd3032218dbac79b01985d182e572b6eef054a5b9",
+        "version": "0.4.1",
+        "url": "https://raw.githubusercontent.com/startupsalad/TikBit/main/desktop/packages/document-reader-0.4.1.zip",
+        "bytes": 98917,
+        "sha256": "12f3e296425074fab228f96dbe0d673edf565fe2f03d35384dfdf76332edffd2",
         "skills": [
           "document-reader"
         ],
