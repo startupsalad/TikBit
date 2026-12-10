@@ -234,7 +234,7 @@ $SFX = @{
   error = "77yM5Ye66ZSZ5LqG77yM6K+35qOA5p+l"          # ，出错了，请检查
 }
 $PRE  = "5a+56K+d"   # 对话
-$NUMS = @("5LiA","5LqM","5LiJ","5Zub","5LqU","5YWt","5LiD","5YWr","5Lmd","5Y2B")  # 一..十
+$NUMS = @("5LiA","5LqM","5LiJ","5Zub","5LqU","5YWt","5LiD","5YWr","5Lmd","5Y2B","5Y2B5LiA","5Y2B5LqM","5Y2B5LiJ","5Y2B5Zub","5Y2B5LqU")  # 一..十五
 
 # Announce with the tab number when we can work out which tab we are.
 # Verified tabs: numbered MP3 -> one numbered SAPI phrase.

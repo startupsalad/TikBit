@@ -49,7 +49,7 @@ sfx_text() {
   esac
 }
 
-CN_NUMS=("一" "二" "三" "四" "五" "六" "七" "八" "九" "十")
+CN_NUMS=("一" "二" "三" "四" "五" "六" "七" "八" "九" "十" "十一" "十二" "十三" "十四" "十五")
 
 # pick a Chinese system voice for `say` fallback; empty = system default
 say_voice() {

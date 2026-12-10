@@ -30,6 +30,8 @@ KNOWN_031_HASHES = {
     "notify-gate.ps1": "a77ec3b2026e6f13a67b84113078e44d7825be306f27a5cd7492b8d3883c583f",
 }
 KNOWN_032_HASHES = {'notify-voice.ps1': 'c9a7cd263aa36d507d2a55d30b4db6ea57e0fa42bc6304185fff3b0f5f21843b', 'notify-voice.sh': '3d734242b42019280ebe3d273e4176a753b0087356fc11892189adddbb35de6b', 'notify-gate.ps1': 'ddeae1099ab1f454d64d9656a36430c92ff0bb27cd04a2a996575fa6c66e7eec'}
+KNOWN_033_HASHES = {'notify-voice.ps1': 'f6264c35114a61930cd876a0fcfa728181e3dc0038508b3f1f340adabdcc7c57', 'notify-voice.sh': '2112bfe9d443b0175257fc45b264609a94a1dd1413eee2e1fe4084b0c2d0c329', 'notify-gate.ps1': 'bb84325fe3321fe55cd08ed9ee09f41b52d0e5f1acdf187bacfacb34181cb12a'}
+MULTITAB = "voice_clips/claudian_multitab"
 OPTIONAL_BANNERS = {"notify-gate.ps1": '# notify-gate.ps1 -- detect '}
 
 
@@ -60,7 +62,7 @@ def update(target, check=False, sync_rules=False):
         source = ROOT / "engine" / name
         if not source.is_file():
             raise ValueError("Installed engine is not supported by this platform package: " + name)
-        known = {KNOWN_032_HASHES.get(name), KNOWN_031_HASHES.get(name), KNOWN_PUBLIC_HASHES.get(name), KNOWN_OSS_20260806_HASHES.get(name), normalized_sha(source.read_bytes())}
+        known = {KNOWN_033_HASHES.get(name), KNOWN_032_HASHES.get(name), KNOWN_031_HASHES.get(name), KNOWN_PUBLIC_HASHES.get(name), KNOWN_OSS_20260806_HASHES.get(name), normalized_sha(source.read_bytes())}
         banner = BANNERS.get(name) or OPTIONAL_BANNERS[name]
         if banner not in installed_bytes.decode("utf-8-sig")[:500] or normalized_sha(installed_bytes) not in known:
             raise ValueError("Custom/private or unsupported old engine detected: " + name + "; refusing to overwrite. Merge manually after backup.")
@@ -72,7 +74,16 @@ def update(target, check=False, sync_rules=False):
     names = installed + ["VERSION"]
     sources = {name: (ROOT / "VERSION" if name == "VERSION" else ROOT / "engine" / name) for name in names}
     changed = [name for name in names if not (target / name).is_file() or (target / name).read_bytes() != sources[name].read_bytes()]
-    result = {"version": (ROOT / "VERSION").read_text(encoding="utf-8-sig").strip(), "changed": changed, "check_only": check, "preserves": ["choice.txt", "voice_clips", "hooks", ".flag"]}
+    # Add numbered clips the installation lacks (e.g. tabs 11-15); existing clips are never replaced.
+    new_dir = False
+    if (target / "voice_clips").is_dir() and (ROOT / MULTITAB).is_dir():
+        new_dir = not (target / MULTITAB).exists()
+        for clip in sorted((ROOT / MULTITAB).glob("dialog*.mp3")):
+            name = MULTITAB + "/" + clip.name
+            if not (target / name).exists():
+                sources[name] = clip
+                changed.append(name)
+    result = {"version": (ROOT / "VERSION").read_text(encoding="utf-8-sig").strip(), "changed": changed, "check_only": check, "preserves": ["choice.txt", "existing voice_clips", "hooks", ".flag"]}
     result['rules'] = rule_result
     if check or (not changed and not rule_result['changed']):
         return result
@@ -84,12 +95,15 @@ def update(target, check=False, sync_rules=False):
         old = target / name
         metadata["files"][name] = {"existed": old.is_file()}
         if old.is_file():
+            (backup / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(old, backup / name)
             metadata["files"][name]["sha256"] = hashlib.sha256(old.read_bytes()).hexdigest()
     (backup / "backup.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     completed = []
     temporary = []
     try:
+        if new_dir and any(name.startswith(MULTITAB + "/") for name in changed):
+            (target / MULTITAB).mkdir()
         for name in changed:
             fd, staging = tempfile.mkstemp(prefix=".voice-update-", dir=target)
             temporary.append(Path(staging))
@@ -105,6 +119,8 @@ def update(target, check=False, sync_rules=False):
                 shutil.copy2(backup / name, target / name)
             else:
                 (target / name).unlink(missing_ok=True)
+        if new_dir and (target / MULTITAB).is_dir() and not any((target / MULTITAB).iterdir()):
+            (target / MULTITAB).rmdir()
         raise
     finally:
         for file in temporary:

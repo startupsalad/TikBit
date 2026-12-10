@@ -120,7 +120,7 @@ class UpdateTests(unittest.TestCase):
 
     def test_read_only_check(self):
         result = updater.update(self.target, check=True)
-        self.assertEqual(result["version"], "0.3.3")
+        self.assertEqual(result["version"], "0.3.4")
         self.assertEqual(len(result["changed"]), 3)
         self.assertFalse((self.target / "backups").exists())
         self.assertEqual((self.target / "VERSION").read_text(), "0.3.0")
@@ -132,7 +132,7 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual((self.target / "choice.txt").read_text(), "yunxi")
         self.assertEqual((self.target / ".flag").read_text(), "preserve")
         self.assertEqual((self.target / "settings.json").read_text(), '{"hooks":{"custom":true}}')
-        self.assertEqual((self.target / "VERSION").read_text().strip(), "0.3.3")
+        self.assertEqual((self.target / "VERSION").read_text().strip(), "0.3.4")
 
     def test_idempotent_no_extra_backup(self):
         updater.update(self.target)
@@ -208,7 +208,7 @@ class UpdateTests(unittest.TestCase):
         target = self.root / "new-install"
         with mock.patch.object(installer, "DEST", target):
             installer.copy_assets()
-        self.assertEqual((target / "VERSION").read_text().strip(), "0.3.3")
+        self.assertEqual((target / "VERSION").read_text().strip(), "0.3.4")
         self.assertTrue((target / "notify-voice.ps1").is_file())
         self.assertTrue((target / "notify-voice.sh").is_file())
         self.assertFalse((target / "choice.txt").exists())
@@ -270,6 +270,55 @@ class UpdateTests(unittest.TestCase):
             self.assertEqual((self.target / name).read_bytes(), (ROOT / 'engine' / name).read_bytes())
 
 
+    def install_033_with_clips(self, tabs=10):
+        for name in ['notify-voice.ps1', 'notify-voice.sh', 'notify-gate.ps1']:
+            raw = (ROOT / 'tests/fixtures/public-0.3.3' / name).read_bytes()
+            self.assertEqual(updater.normalized_sha(raw), updater.KNOWN_033_HASHES[name])
+            (self.target / name).write_bytes(raw)
+        clips = self.target / updater.MULTITAB
+        clips.mkdir(parents=True)
+        for n in range(1, tabs + 1):
+            for key in ('done', 'perm', 'stuck', 'wait', 'ask', 'error'):
+                (clips / f'dialog{n}_{key}.mp3').write_bytes(b'user-clip')
+        return clips
+
+    def test_real_033_upgrade_adds_missing_numbered_clips_only(self):
+        clips = self.install_033_with_clips()
+        result = updater.update(self.target)
+        added = [n for n in result['changed'] if n.startswith(updater.MULTITAB + '/')]
+        self.assertEqual(len(added), 30)
+        for n in range(11, 16):
+            self.assertEqual((clips / f'dialog{n}_done.mp3').read_bytes(), (ROOT / updater.MULTITAB / f'dialog{n}_done.mp3').read_bytes())
+        self.assertEqual((clips / 'dialog1_done.mp3').read_bytes(), b'user-clip')
+        self.assertEqual((clips / 'dialog10_error.mp3').read_bytes(), b'user-clip')
+        for name in ['notify-voice.ps1', 'notify-voice.sh', 'notify-gate.ps1']:
+            self.assertEqual((self.target / name).read_bytes(), (ROOT / 'engine' / name).read_bytes())
+        self.assertEqual(updater.update(self.target)['changed'], [])
+
+    def test_clip_addition_failure_removes_added_clips(self):
+        clips = self.install_033_with_clips()
+        before = sorted(p.name for p in clips.iterdir())
+        original_replace = updater.os.replace
+        calls = 0
+        def fail_late(*args):
+            nonlocal calls
+            calls += 1
+            if calls == 10:
+                raise OSError('simulated failure')
+            return original_replace(*args)
+        with mock.patch.object(updater.os, 'replace', side_effect=fail_late):
+            with self.assertRaisesRegex(OSError, 'simulated'):
+                updater.update(self.target)
+        self.assertEqual(sorted(p.name for p in clips.iterdir()), before)
+        self.assertEqual((self.target / 'notify-voice.ps1').read_bytes(), (ROOT / 'tests/fixtures/public-0.3.3/notify-voice.ps1').read_bytes())
+
+    def test_missing_multitab_directory_is_created_but_no_clips_without_voice_clips(self):
+        result = updater.update(self.target, check=True)
+        self.assertFalse(any(n.startswith('voice_clips/') for n in result['changed']))
+        (self.target / 'voice_clips').mkdir()
+        updater.update(self.target)
+        self.assertEqual(len(list((self.target / updater.MULTITAB).glob('dialog*.mp3'))), len(list((ROOT / updater.MULTITAB).glob('dialog*.mp3'))))
+
 class PackageTests(unittest.TestCase):
     def test_single_tool_build_retains_other_catalog_entries(self):
         desktop_builder = load('voice_desktop_builder', ROOT.parents[1] / 'scripts/build-desktop-tools.py')
@@ -288,13 +337,14 @@ class PackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="voice-package-test-") as directory:
             for platform, wanted, excluded in (("windows", ".ps1", ".sh"), ("macos", ".sh", ".ps1")):
                 info = builder.package(platform, Path(directory))
-                self.assertEqual(info["version"], "0.3.3")
+                self.assertEqual(info["version"], "0.3.4")
                 with zipfile.ZipFile(Path(directory) / info["file"]) as archive:
                     names = archive.namelist()
                     self.assertIn(builder.TOP + "/update.py", names)
                     self.assertIn(builder.TOP + "/engine/notify-voice" + wanted, names)
                     self.assertNotIn(builder.TOP + "/engine/notify-voice" + excluded, names)
                     self.assertIn(builder.TOP + "/voice_clips/claudian_multitab/dialog10_done.mp3", names)
+                    self.assertIn(builder.TOP + "/voice_clips/claudian_multitab/dialog15_error.mp3", names)
                     self.assertIsNone(archive.testzip())
                     self.assertEqual(archive.read(builder.TOP + "/engine/notify-voice" + wanted), (ROOT / "engine" / ("notify-voice" + wanted)).read_bytes())
                     if platform == "macos":

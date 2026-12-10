@@ -9,7 +9,7 @@
 
 ---
 
-## 0.3.3 安装与升级边界
+## 0.3.4 安装与升级边界
 
 这是可选工具，不是插件默认功能。升级已安装用户请优先执行 `python update.py --check`，确认后执行 `python update.py`，必要时显式指定 `--target`；不要重跑整套安装覆盖用户选择、私有引擎或自定义钩子。私有改版请备份后人工合并。脚本更新与 AI 记忆规则须同时处理；插件 OTA 不会替换这套引擎。
 
@@ -75,7 +75,7 @@ cp -r voice_clips/* ~/.claude/voice_clips/
 ├── xiaoyi/
 ├── yunxi/
 ├── yunyang/
-└── claudian_multitab/   # 多标签音频，dialog1~10 × 6 种话术 = 60 个
+└── claudian_multitab/   # 多标签音频，dialog1~15 × 6 种话术 = 90 个
 ```
 
 ### C. 可选的多标签集成
@@ -86,13 +86,13 @@ cp -r voice_clips/* ~/.claude/voice_clips/
 
 播报时按 `voice_clips/claudian_multitab/dialog<N>_<话术>.mp3` 取音频，六种话术 `done / perm / stuck / wait / ask / error` 都带编号。找不到音频也不会退成"没编号"——脚本会用 SAPI 直接念出"对话N，……"，编号信息一定保留。
 
-### D. 开超过 10 个标签时补音频
+### D. 开超过 15 个标签时补音频
 
-成品带 1~10 号。用户常开更多标签就跑 `engine/gen-clips.py` 补：
+成品带 1~15 号；老用户执行 `update.py` 会补齐缺少的编号音频，不替换已有文件。用户常开更多标签就跑 `engine/gen-clips.py` 补：
 
 ```bash
 pip install edge-tts imageio-ffmpeg     # imageio-ffmpeg 自带二进制，不用装系统 ffmpeg
-python engine/gen-clips.py --start 11 --tabs 12
+python engine/gen-clips.py --start 16 --tabs 18
 
 # 只补某几种话术（不重跑已有的）
 python engine/gen-clips.py --kinds stuck,wait
@@ -276,4 +276,4 @@ PowerShell `.ps1` 被 Git Bash 以 GBK 解析时中文会乱码。所以脚本�
 
 **音色**：默认使用晓晓（zh-CN-XiaoxiaoNeural）神经语音，自然流畅。如需切换音色，运行双击 `选择语音.bat`（Windows）或 `选择语音.command`（Mac）。
 
-**更新日期**：2026-11-12（0.3.3，四类规则与配套原生等待集成）
+**更新日期**：2026-12-10（0.3.4，多标签编号音频补到15号）

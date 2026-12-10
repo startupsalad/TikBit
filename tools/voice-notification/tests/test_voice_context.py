@@ -66,15 +66,15 @@ function Speak-Sapi([string]$b64) {
             self.env.pop(name, None)
         self.env.update({"HOME": str(self.home), "USERPROFILE": str(self.home), "CODEX_HOME": str(self.home / ".codex"), "VOICE_TEST_AUDIO_LOG": str(self.audio), "PYTHONUTF8": "1"})
         self.env["PATH"] = str(self.bin) + os.pathsep + self.env["PATH"]
-        self.tabs = [{"tabId": f"tab-{i}", "conversationId": f"conv-{i}"} for i in range(1, 12)]
-        for i in range(1, 12):
+        self.tabs = [{"tabId": f"tab-{i}", "conversationId": f"conv-{i}"} for i in range(1, 18)]
+        for i in range(1, 18):
             self.meta(i, {"sessionId": MAIN if i == 9 else f"main-{i}", "providerState": {}})
         self.write_data()
         for key in ("done", "perm", "wait", "ask", "stuck", "error"):
             generic = self.engine / "voice_clips/xiaoxiao" / (key + ".mp3")
             generic.parent.mkdir(parents=True, exist_ok=True)
             generic.write_bytes(b"mock")
-            for i in range(1, 11):
+            for i in range(1, 16):
                 numbered = self.engine / "voice_clips/claudian_multitab" / f"dialog{i}_{key}.mp3"
                 numbered.parent.mkdir(parents=True, exist_ok=True)
                 numbered.write_bytes(b"mock")
@@ -387,12 +387,26 @@ Get-TabIndex $env:CODEX_THREAD_ID
             self.assertIn("dialog9_perm.mp3", audio)
             self.assertNotIn("dialog10", audio)
 
-    def test_real11_falls_back_once(self):
+    def test_real11_uses_numbered_clip(self):
         self.multitab("main-11")
         for engine in self.engines():
             audio = self.run_engine(engine, dry=False)
+            self.assertEqual(audio.splitlines(), ["dialog11_done.mp3"])
+
+    def test_missing_clip_up_to_15_speaks_chinese_number_once(self):
+        self.multitab("main-15")
+        (self.engine / "voice_clips/claudian_multitab/dialog15_done.mp3").unlink()
+        for engine in self.engines():
+            audio = self.run_engine(engine, dry=False)
             self.assertEqual(len(audio.splitlines()), 1)
-            self.assertIn("11", audio)
+            self.assertIn("十五", audio)
+
+    def test_real16_falls_back_once(self):
+        self.multitab("main-16")
+        for engine in self.engines():
+            audio = self.run_engine(engine, dry=False)
+            self.assertEqual(len(audio.splitlines()), 1)
+            self.assertIn("16", audio)
 
     def test_gate_has_no_history_table_writes(self):
         for name in ("notify-voice.ps1", "notify-voice.sh"):

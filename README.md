@@ -46,7 +46,7 @@ python scripts/publish-desktop-tools.py --directory /path/to/complete-desktop --
 
 | 工具 | 适合场景 |
 |:---|:---|
-| `voice-notification` | 主对话完成、授权和选择提醒；0.3.3补齐双引擎规则与隔离目录，支持配套工作台弹窗去重及安全更新 |
+| `voice-notification` | 主对话完成、授权和选择提醒；0.3.4编号语音补到15个对话，0.3.3补齐双引擎规则与隔离目录，支持配套工作台弹窗去重及安全更新 |
 | `writing-humanizer` | 经常写文案、陈述稿、讲稿和其他对外文字 |
 
 ### 按需

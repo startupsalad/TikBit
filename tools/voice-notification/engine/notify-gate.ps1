@@ -121,7 +121,7 @@ function Get-SessionLabel([string]$sid) {
   # b64("对话") = "5a+56K+d"
   $pre    = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String("5a+56K+d"))
   # b64 of 一二三四五六七八九十
-  $numsB64 = @("5LiA","5LqM","5LiJ","5Zub","5LqU","5YWt","5LiD","5YWr","5Lmd","5Y2B")
+  $numsB64 = @("5LiA","5LqM","5LiJ","5Zub","5LqU","5YWt","5LiD","5YWr","5Lmd","5Y2B","5Y2B5LiA","5Y2B5LqM","5Y2B5LiJ","5Y2B5Zub","5Y2B5LqU")
   $n      = $labels.Count
   $num    = if ($n -lt $numsB64.Count) {
     [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($numsB64[$n]))

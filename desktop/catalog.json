@@ -113,10 +113,10 @@
       ],
       "recommendation": "recommended",
       "install": {
-        "version": "0.3.3",
-        "url": "https://raw.githubusercontent.com/startupsalad/TikBit/main/desktop/packages/voice-notification-0.3.3.zip",
-        "bytes": 2270673,
-        "sha256": "0867e4b4364b93380480e6abfe9716e406805049c87202e1cd1add77070782fa",
+        "version": "0.3.4",
+        "url": "https://raw.githubusercontent.com/startupsalad/TikBit/main/desktop/packages/voice-notification-0.3.4.zip",
+        "bytes": 3208333,
+        "sha256": "57796aa4f73d1346226ac9b2d683dad01c66ffd4b8eb2a2a22c1fb70bf7319d2",
         "skills": [
           "task-voice-notification"
         ],
